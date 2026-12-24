@@ -106,6 +106,28 @@ body { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABogA
 body:before { background:linear-gradient(180deg,rgba(3,10,20,.12),rgba(3,10,20,.20)) !important; z-index:-3 !important; }
 body:after { background:linear-gradient(90deg,rgba(2,8,16,.10),transparent 22%,transparent 78%,rgba(2,8,16,.10)),linear-gradient(180deg,rgba(2,8,16,.08),transparent 30%,transparent 72%,rgba(2,8,16,.12)) !important; z-index:-2 !important; opacity:1 !important; }
 .ambient { opacity:.32 !important; }
+
+/* Mobile layout: use the viewport, respect safe areas, and keep the gift together. */
+@media (max-width:520px){
+  body{background-attachment:scroll!important;background-position:center top!important}
+  main{
+    width:min(100%,760px);
+    min-height:100svh;
+    padding:calc(58px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  main>h1{font-size:clamp(2.15rem,8.6vw,3rem);line-height:1.02;margin-bottom:10px}
+  .eyebrow{font-size:.68rem;letter-spacing:.2em}
+  .subtitle{font-size:1rem;line-height:1.45;margin-bottom:16px}
+  .stage{width:100%;min-height:0;max-height:none;aspect-ratio:16/9;border-radius:14px}
+  .reset{font-size:1rem;padding:14px 24px;margin-top:16px}
+  .snow .flake{opacity:.38}
+}
+@media (max-width:520px) and (max-height:760px){
+  main{justify-content:flex-start;padding-top:calc(66px + env(safe-area-inset-top))}
+}
 </style>
 
 </head>
@@ -295,8 +317,8 @@ body:after { background:linear-gradient(90deg,rgba(2,8,16,.10),transparent 22%,t
   f.style.animationDuration=(7+Math.random()*8)+"s";f.style.opacity=(.42+Math.random()*.52).toFixed(2);
   f.addEventListener("animationend",()=>f.remove(),{once:true});snow.appendChild(f);
  }
- for(let i=0;i<85;i++){addSnowflake();}
- setInterval(addSnowflake,180);
+ const mobileSnow=window.matchMedia("(max-width:520px)").matches;for(let i=0;i<(mobileSnow?35:85);i++){addSnowflake();}
+ setInterval(addSnowflake,mobileSnow?360:180);
  const lights=document.querySelector(".lights");for(let i=0;i<19;i++){const b=document.createElement("i");b.className="bulb";lights.appendChild(b)}
  fit();if("ResizeObserver"in window)new ResizeObserver(fit).observe(canvas.parentElement);else addEventListener("resize",fit);
 })();
