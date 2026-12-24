@@ -107,6 +107,21 @@ body:before { background:linear-gradient(180deg,rgba(3,10,20,.12),rgba(3,10,20,.
 body:after { background:linear-gradient(90deg,rgba(2,8,16,.10),transparent 22%,transparent 78%,rgba(2,8,16,.10)),linear-gradient(180deg,rgba(2,8,16,.08),transparent 30%,transparent 72%,rgba(2,8,16,.12)) !important; z-index:-2 !important; opacity:1 !important; }
 .ambient { opacity:.32 !important; }
 
+/* Keep the winter village behind tall phone screens, even while the page scrolls. */
+.mobile-backdrop{display:none}
+@media (max-width:520px){
+  .mobile-backdrop{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background-image:inherit;
+    background-position:center center;
+    background-size:cover;
+    background-repeat:no-repeat;
+  }
+}
 /* Mobile layout: use the viewport, respect safe areas, and keep the gift together. */
 @media (max-width:520px){
   body{background-attachment:scroll!important;background-position:center top!important}
@@ -132,7 +147,7 @@ body:after { background:linear-gradient(90deg,rgba(2,8,16,.10),transparent 22%,t
 
 </head>
 <body>
-<div class="ambient"></div><div class="lights" aria-hidden="true"></div><div class="snow" id="snow"></div>
+<div class="mobile-backdrop" aria-hidden="true"></div><div class="ambient"></div><div class="lights" aria-hidden="true"></div><div class="snow" id="snow"></div>
 <main>
   <div class="eyebrow">A little Christmas magic</div>
   <h1>There's a gift waiting for you…</h1>
